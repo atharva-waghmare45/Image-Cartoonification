@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <title>Document</title>
+    <style>
+        .image-container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh; /* Adjust as needed to center vertically */
+        }
+      
+        .image-container img {
+          max-width: 100%;
+          max-height: 100%;
+        }
+      </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <a class="navbar-brand text-center" href="#">IMAGE CARTOONIFICATION WEB APP</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <i class="fa-regular fa-face-smile"></i>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item active">
+            <i class="fa-regular fa-face-smile"></i>
+        </li>
+        <li class="nav-item">  
+        </li>
+        <li class="nav-item"> 
+        </li>
+        <li class="nav-item">             
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <div class="progress">
+    <div class="progress-bar" role="progressbar" style="width: 15%" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="progress-bar bg-success" role="progressbar" style="width: 30%" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="progress-bar bg-info" role="progressbar" style="width: 20%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
+  </div>
+  <br>
+    <h1>Cartoon </h1>
+    
+    <div class="image-container">
+      <img src="images/cartoon.png" alt="Image description">
+    </div>
+ 
+    <p>
+     <br> <br> &ensp; &ensp;The function cartoonize_2 takes an input image img and converts it from BGR color space to RGB color space using cv2.cvtColor(). 
+
+     <br><br> &ensp;&ensp; This step is necessary because the subsequent operation requires the image in RGB format.
+      
+      
+     <br><br><br> &ensp;    # Stylization of image
+      
+      
+     <br><br><br>  &ensp;    img_style = cv2.stylization(img, sigma_s=150, sigma_r=0.25)
+      
+     <br> &ensp;&ensp;After converting the image to RGB, the cv2.stylization() function is applied to perform stylization. 
+     <br><br>&ensp;&ensp; Stylization is a non-photorealistic rendering technique that enhances the image with an artistic or painterly effect. 
+     <br><br>&ensp;&ensp; It enhances the image by transferring the style of a given reference image to the input image. In this case, no reference image is specified, so the stylization is based solely on the input image. The parameters sigma_s and sigma_r control the spatial and range Gaussian smoothing, respectively, influencing the level of stylization applied to the image.
+      
+      
+      
+     <br><br><br> &ensp;     return img_style
+      
+     <br>he stylized image img_style is returned as the output.
+    </p>
+
+    <footer style="position: fixed; bottom: 0; width: 100%; background-color: #565252; padding: 1px; text-align: center; font-size: 14px; color: #fbf1f1;">
+      
+    </footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <title>Document</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand text-center" href="#">IMAGE CARTOONIFICATION WEB APP</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <i class="fa-regular fa-face-smile"></i>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item active">
+                <i class="fa-regular fa-face-smile"></i>
+            </li>
+            <li class="nav-item">  
+            </li>
+            <li class="nav-item"> 
+            </li>
+            <li class="nav-item">             
+            </li>
+          </ul>
+        </div>
+      </nav>
+      <div class="progress">
+        <div class="progress-bar" role="progressbar" style="width: 15%" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
+        <div class="progress-bar bg-success" role="progressbar" style="width: 30%" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+        <div class="progress-bar bg-info" role="progressbar" style="width: 20%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+      <br>
+    <h1>About...</h1><br><br>
+    <p> &ensp; 1.importing necessary libraries:
+<br><br>
+&ensp; sys and os for system-related operations
+&ensp;  shutil for high-level file operations
+&ensp;  glob for file matching
+&ensp;  re for regular expressions
+&ensp;   numpy for numerical operations
+&ensp;   cv2 for computer vision tasks
+&ensp;    Flask-related libraries for creating the web application
+      <br><br>
+      &ensp;    &ensp;  2.Setting up the Flask app:
+      <br>
+      <br>
+      &ensp;&ensp;  3.Defining routes:
+      
+      &ensp; /uploads/<filename> route serves uploaded images
+        &ensp; /cartoon_images/<filename> route serves generated cartoon images
+          &ensp; Various routes for different pages/templates of the web application
+      <br><br>
+      &ensp;&ensp;4. Implementing cartoonization functions:
+      <br>
+      <br>
+      &ensp; cartoonize_1 function performs cartoonization using adaptive thresholding and k-means clustering
+      <br>
+      &ensp; cartoonize_2 function applies stylization to the image<br>
+      &ensp; cartoonize_3 function generates a pencil sketch effect<br>
+      &ensp; cartoonize_4 function creates a pencil sketch with more intensity<br>
+      &ensp; cartoonize_5 function combines clustering and adaptive thresholding to produce a cartoon effect<br>
+      &ensp; cartoonize_6 function enhances details in the image
+      <br>
+      <br>
+      &ensp;&ensp; 5. Implementing route handlers:
+      <br><br>
+      &ensp;  index route handler renders the main page<br>
+      &ensp; cartoon route handler renders the feature page<br>
+      &ensp; feature route handler renders the cartoonizer page<br>
+      &ensp; flaskapp route handler renders the Flask page<br>
+      &ensp; Route handlers for different style pages<br>
+      <br>
+      &ensp;&ensp; 6.predict route handler:<br>
+      <br>
+      &ensp; Handles the POST request for image upload and cartoonization<br>
+      &ensp; Retrieves the uploaded file and selected style from the request<br>
+      &ensp; Saves the file and reads it using OpenCV<br>
+      &ensp;Based on the selected style, calls the corresponding cartoonization function<br>
+      &ensp; Saves the generated cartoon image and passes the filenames to the prediction template<br>
+      <br>
+      &ensp;&ensp; 7.Starting the Flask app:
+      <br>
+      &ensp;  Runs the Flask application with debugging enabled on localhost and port 5000
+      </p>
+
+    <footer style="position: fixed; bottom: 0; width: 100%; background-color: #565252; padding: 10px; text-align: center; font-size: 14px; color: #fbf1f1;">
+        
+      </footer>
+</body>
+</html>

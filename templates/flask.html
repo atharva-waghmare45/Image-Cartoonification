@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <style>
+        .image-container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh; /* Adjust as needed to center vertically */
+        }
+      p{
+        color: black;
+      }
+        .image-container img {
+          max-width: 100%;
+          max-height: 100%;
+        }
+        /* body {
+          background-image: url("images/bg1.jpg");
+          background-repeat: no-repeat;
+          background-size: cover;
+          
+        }
+         */
+         /* .image-container {
+          display: flex;
+          justify-content: center;
+          align-items: flex-start; /* Align items to the top */
+          /* height: 100vh; /* Adjust as needed */
+        /* } */ 
+      
+        .image-container img {
+          max-width: 1000%;
+          max-height: 1000%;
+        }
+        h1 {
+            text-align: center;
+            color: red;
+            
+        }
+      </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <a class="navbar-brand text-center" href="#">IMAGE CARTOONIFICATION WEB APP</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <i class="fa-regular fa-face-smile"></i>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item active">
+            <i class="fa-regular fa-face-smile"></i>
+        </li>
+        <li class="nav-item">  
+        </li>
+        <li class="nav-item"> 
+        </li>
+        <li class="nav-item">             
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <div class="progress">
+    <div class="progress-bar" role="progressbar" style="width: 15%" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="progress-bar bg-success" role="progressbar" style="width: 30%" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="progress-bar bg-info" role="progressbar" style="width: 20%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
+  </div>
+  <br>
+  <div class="image-container">
+    <img src="images/flask.png" alt="Image description">
+  </div>
+    <h1>Python Flask </h1>
+    <p>Flask is a micro web framework written in Python.</p>
+    <p>It has no database abstraction layer, form validation, or any other components where pre-existing third-party libraries provide common functions. However, Flask supports extensions that can add application features as if they were implemented in Flask itself. Extensions exist for object-relational mappers, form validation, upload handling, 
+      various open authentication technologies and several common framework related tools.</p>
+      <p>Applications using flask framework includes pintrest and linkedin</p>
+
+      <p>Flask was created by Armin Ronacher of Pocoo, an international group of Python enthusiasts formed in 2004</p>
+        <p>Flask has become popular among Python enthusiasts. As of October 2020, it has second most stars on GitHub among Python web-development frameworks, only slightly behind Django,
+          and was voted the most popular web framework in the Python Developers Survey 2018, 2019, 2020 and 2021</p>
+
+          <p>FLASK is  used to create the web applications in Python.It includes the components like  </p>
+          <br>
+
+          <p>1.Flask: The Flask module itself, which provides the foundation for building web applications in Python. It handles routing, request handling, and other core functionalities.<br>
+
+            <br>2. Routes: Routes define the URLs or endpoints of your application and map them to specific functions (view functions) that will be executed when a request is made to that URL.<br>
+            
+            <br>3.View Functions: These functions handle the logic of each route. They receive the incoming request, process it, and return a response, which can be HTML, JSON, or other data formats.<br>
+            
+            <br> Templates: Templates are HTML files that define the structure and layout of your web pages. Flask uses the Jinja2 templating engine to render dynamic content and pass data from the view functions to the templates.<br>
+            
+            <br>Static Files: The "static" folder is used to store static assets such as CSS stylesheets, JavaScript files, and images that are served directly to the client.<br>
+            
+            <br>  Request and Response Objects: Flask provides request and response objects that contain information about the incoming request (e.g., form data, headers) and allow you to construct and send responses back to the client.<br>
+            
+            <br>Flask Extensions: Flask has a vast ecosystem of extensions that provide additional functionality and features. These extensions can be used to handle database integration, user authentication, API development, form validation, and more.<br>
+            
+            <br> Flask CLI: The Flask command-line interface (CLI) allows you to perform common tasks, such as running the development server, managing database migrations, and creating new Flask projects.<br>
+            
+            <br>Configuration: Flask applications can be configured using variables or configuration files. Configuration settings include options like database connection details, secret keys, debug mode, and more.<br>
+            
+            <br>Application Context: Flask uses a context system to manage the state and resources needed during request handling. The application context provides access to the current application, request, and other objects.<br>
+            
+            <br> These components work together to create a Flask application, allowing you to build web applications and APIs with Python easily and efficiently.</p>
+
+
+    
+    <footer style="position: fixed; bottom: 0; width: 100%; background-color: #565252; padding: 01px; text-align: center; font-size: 14px; color: #fbf1f1;">
+        
+      </footer>
+</body>
+
+</html>

@@ -1,0 +1,376 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <map>
+#include <sstream>
+#include <iterator>
+
+using namespace std;
+
+// Map function that tokenizes the input text and returns a vector of key-value pairs
+vector<pair<string, int> > mapFunction(const string &input) {
+    vector<pair<string, int> > wordCounts;
+    stringstream ss(input); 
+    string word;
+
+    // Tokenize the input string
+    while (ss >> word) {
+        wordCounts.push_back(make_pair(word, 1));  // Emit key-value pairs (word, 1)
+    }
+    return wordCounts;
+}
+
+// Shuffle and Sort function: groups the words and their counts
+map<string, int> shuffleAndSort(const vector<pair<string, int> > &mappedData) {
+    map<string, int> sortedData;
+
+    // Aggregate word counts
+    for (size_t i = 0; i < mappedData.size(); i++) {
+        const pair<string, int>& entry = mappedData[i];
+        sortedData[entry.first] += entry.second;
+    }
+
+    return sortedData;
+}
+
+// Reduce function: processes each word and its count, aggregating counts
+void reduceFunction(const map<string, int> &sortedData) {
+    cout << "\nWord Count Result: \n";
+
+    // Traditional loop to iterate through the map (sortedData)
+    for (map<string, int>::const_iterator it = sortedData.begin(); it != sortedData.end(); ++it) {
+        cout << it->first << ": " << it->second << endl;  // Print word and its count
+    }
+}
+
+int main() {
+    string line;
+    vector<pair<string, int> > mappedData;
+
+    cout << "Enter text (type 'DONE' to finish input):\n";
+    
+    // Take multiple lines of input from the user
+    while (true) {
+        // Read a line of input
+        getline(cin, line);
+        
+        // Stop reading when the user types 'DONE'
+        if (line == "DONE") {
+            break;
+        }
+
+        // 1. Map Phase: Tokenize the input text and generate key-value pairs
+        vector<pair<string, int> > mappedLine = mapFunction(line);
+        mappedData.insert(mappedData.end(), mappedLine.begin(), mappedLine.end());
+    }
+
+    // 2. Shuffle & Sort Phase: Group and sort the data based on keys (words)
+    map<string, int> sortedData = shuffleAndSort(mappedData);
+
+    // 3. Reduce Phase: Aggregate the counts for each word
+    reduceFunction(sortedData);
+
+    return 0;
+}
+
+/*
+Enter text (type 'DONE' to finish input):
+hello world hello map reduce hello world
+this is a test hello test world
+DONE
+
+OUTPUT:
+Word Count Result:
+a: 1
+hello: 4
+is: 1
+map: 1
+reduce: 1
+test: 2
+this: 1
+world: 3
+*/
+
+/*
+
+This C++ program implements a basic **MapReduce** algorithm, often used in distributed computing for processing large datasets. The program takes user input, counts the occurrences of each word, and outputs the results. Let's break it down:
+
+---
+
+### **Code Components**
+
+1. **Headers and Namespaces**:
+   ```cpp
+   #include <iostream>
+   #include <vector>
+   #include <string>
+   #include <map>
+   #include <sstream>
+   #include <iterator>
+   using namespace std;
+   ```
+   - Includes libraries for input/output, strings, data structures (`vector`, `map`), and stream manipulation.
+   - `using namespace std` simplifies access to standard library components.
+
+---
+
+2. **Map Function**:
+   ```cpp
+   vector<pair<string, int> > mapFunction(const string &input) {
+       vector<pair<string, int> > wordCounts;
+       stringstream ss(input); 
+       string word;
+
+       while (ss >> word) {
+           wordCounts.push_back(make_pair(word, 1)); 
+       }
+       return wordCounts;
+   }
+   ```
+   - **Purpose**: Splits an input string into individual words and creates key-value pairs (word, `1`).
+   - **Key Operations**:
+     - `stringstream` is used to tokenize the input string.
+     - Each word is added to a `vector` as a `pair` (word, count of `1`).
+
+---
+
+3. **Shuffle and Sort Function**:
+   ```cpp
+   map<string, int> shuffleAndSort(const vector<pair<string, int> > &mappedData) {
+       map<string, int> sortedData;
+
+       for (size_t i = 0; i < mappedData.size(); i++) {
+           const pair<string, int>& entry = mappedData[i];
+           sortedData[entry.first] += entry.second;
+       }
+
+       return sortedData;
+   }
+   ```
+   - **Purpose**: Aggregates the word counts by grouping the same words together.
+   - **Key Operations**:
+     - Iterates over the `vector` of key-value pairs.
+     - Uses a `map` (which maintains sorted order by key) to store aggregated counts.
+
+---
+
+4. **Reduce Function**:
+   ```cpp
+   void reduceFunction(const map<string, int> &sortedData) {
+       cout << "\nWord Count Result: \n";
+
+       for (map<string, int>::const_iterator it = sortedData.begin(); it != sortedData.end(); ++it) {
+           cout << it->first << ": " << it->second << endl;
+       }
+   }
+   ```
+   - **Purpose**: Outputs the aggregated results.
+   - **Key Operations**:
+     - Iterates over the `map` (sorted by keys) and prints each word and its total count.
+
+---
+
+5. **Main Function**:
+   ```cpp
+   int main() {
+       string line;
+       vector<pair<string, int> > mappedData;
+
+       cout << "Enter text (type 'DONE' to finish input):\n";
+       
+       while (true) {
+           getline(cin, line);
+           if (line == "DONE") {
+               break;
+           }
+
+           vector<pair<string, int> > mappedLine = mapFunction(line);
+           mappedData.insert(mappedData.end(), mappedLine.begin(), mappedLine.end());
+       }
+
+       map<string, int> sortedData = shuffleAndSort(mappedData);
+       reduceFunction(sortedData);
+
+       return 0;
+   }
+   ```
+   - **Purpose**: Implements the flow of MapReduce:
+     1. **Input Handling**:
+        - Prompts the user to input multiple lines of text until `"DONE"` is entered.
+        - Processes each line using `mapFunction`.
+     2. **Map Phase**:
+        - Combines the output of `mapFunction` into `mappedData`.
+     3. **Shuffle & Sort Phase**:
+        - Aggregates the word counts using `shuffleAndSort`.
+     4. **Reduce Phase**:
+        - Outputs the final results using `reduceFunction`.
+
+---
+
+### **How the Code Works**
+
+1. **Input Example**:
+   ```
+   hello world hello map reduce hello world
+   this is a test hello test world
+   DONE
+   ```
+   - This input is split line by line, and words are tokenized into key-value pairs.
+
+2. **Map Phase**:
+   - Input: `"hello world hello map reduce hello world"`
+   - Output: `{("hello", 1), ("world", 1), ("hello", 1), ("map", 1), ("reduce", 1), ("hello", 1), ("world", 1)}`
+
+3. **Shuffle & Sort Phase**:
+   - Groups counts by word: 
+     ```
+     {
+       "a": 1,
+       "hello": 4,
+       "is": 1,
+       "map": 1,
+       "reduce": 1,
+       "test": 2,
+       "this": 1,
+       "world": 3
+     }
+     ```
+
+4. **Reduce Phase**:
+   - Outputs the final count:
+     ```
+     Word Count Result:
+     a: 1
+     hello: 4
+     is: 1
+     map: 1
+     reduce: 1
+     test: 2
+     this: 1
+     world: 3
+     ```
+
+---
+
+### **Concepts Demonstrated**
+- **MapReduce Framework**:
+  - **Map**: Break down input into manageable chunks (words).
+  - **Shuffle & Sort**: Group and aggregate similar data.
+  - **Reduce**: Final aggregation and output.
+- **Data Structures**:
+  - `vector` for intermediate key-value pairs.
+  - `map` for sorted and aggregated results.
+- **Input/Output**: Handles multi-line input and processes it efficiently.
+
+This code mimics how distributed systems like Hadoop process data but does so locally for simplicity.
+
+### **Hadoop and MapReduce in Distributed Systems**
+
+#### **Hadoop**
+Hadoop is an open-source framework used for distributed storage and processing of large datasets. It is designed to handle huge amounts of data by distributing tasks across many computers (nodes) in a network. Hadoop has two core components:
+
+1. **Hadoop Distributed File System (HDFS)**:
+   - A distributed file system designed to store large datasets across multiple machines.
+   - It breaks up large files into smaller blocks (typically 128 MB or 256 MB) and stores these blocks on different nodes in a cluster. This allows for fault tolerance and parallel processing.
+
+2. **MapReduce**:
+   - A programming model used to process large datasets in parallel across a distributed cluster.
+   - It divides tasks into smaller sub-tasks and runs them concurrently on different nodes in the cluster. 
+
+---
+
+### **MapReduce Model**
+
+MapReduce is a programming model and processing technique used for parallel computation in distributed systems, particularly for large-scale data processing. It consists of two main steps:
+
+1. **Map Phase**:
+   - The input data is divided into smaller chunks and processed in parallel.
+   - Each chunk is processed by a function called the **Map Function**. The map function generates key-value pairs, where:
+     - **Key**: The word or data element.
+     - **Value**: The associated value (e.g., a count or an aggregate number).
+   - Example:
+     - Input: `"hello world hello"`
+     - Map Output: `("hello", 1), ("world", 1), ("hello", 1)`
+
+2. **Shuffle and Sort Phase**:
+   - After the map phase, the framework sorts the intermediate key-value pairs and groups them by key.
+   - This step ensures that all occurrences of the same word are together, even if they were processed on different nodes in the cluster.
+
+3. **Reduce Phase**:
+   - The **Reduce Function** processes the sorted data. It takes each key (e.g., "hello", "world") and its associated list of values (e.g., counts of how many times the word appears).
+   - The reduce function aggregates these values (e.g., sum of the counts) and produces the final output.
+   - Example:
+     - Input: `("hello", [1, 1]), ("world", [1])`
+     - Output: `("hello", 2), ("world", 1)`
+
+### **Word Count Example in a Distributed System**
+
+In a distributed system like Hadoop, the **word count** problem is one of the most common use cases for MapReduce. The task is to count the occurrences of each word in a large dataset, which may be too large to process on a single machine.
+
+#### **1. Input Data**
+   - The input data might be a large text file (e.g., logs, documents, or tweets) stored on the Hadoop Distributed File System (HDFS). For instance:
+     ```
+     hello world hello
+     mapreduce word count example
+     hello hadoop
+     ```
+   - This data is split into blocks and distributed across multiple nodes in the Hadoop cluster.
+
+#### **2. Map Phase**
+   - Each node reads a chunk of the input file and applies the Map function. For each word in the input, the Map function generates a key-value pair.
+     - **Example**:
+       - "hello world hello" -> `("hello", 1), ("world", 1), ("hello", 1)`
+       - "mapreduce word count example" -> `("mapreduce", 1), ("word", 1), ("count", 1), ("example", 1)`
+   - These intermediate key-value pairs are sent to the next stage.
+
+#### **3. Shuffle and Sort Phase**
+   - After the Map phase, the Hadoop system sorts and groups the key-value pairs by key. For instance:
+     - `("hello", 1), ("hello", 1)` would be grouped together.
+   - This ensures that all occurrences of the same word end up in the same group.
+
+#### **4. Reduce Phase**
+   - In the Reduce phase, each group of key-value pairs is processed.
+   - The Reduce function aggregates the values for each key. For example:
+     - Input to the Reduce function:
+       - `("hello", [1, 1, 1])`
+       - `("world", [1])`
+     - The Reduce function sums the values:
+       - Output:
+         - `("hello", 3)`
+         - `("world", 1)`
+   - The final output will be:
+     ```
+     hello: 3
+     world: 1
+     mapreduce: 1
+     word: 1
+     count: 1
+     example: 1
+     ```
+
+---
+
+### **Advantages of Hadoop and MapReduce in Distributed Systems**
+
+- **Scalability**: It can scale horizontally to handle petabytes of data by adding more nodes to the cluster.
+- **Fault Tolerance**: Hadoop replicates data across multiple nodes. If one node fails, another can take over without losing data.
+- **Parallel Processing**: By breaking down tasks into smaller chunks and processing them in parallel across multiple nodes, MapReduce allows for efficient handling of large datasets.
+- **Cost-Effective**: By using commodity hardware (ordinary machines), Hadoop can perform complex computations without requiring specialized hardware.
+
+---
+
+### **Hadoop in Action**
+
+Imagine a scenario where you have a huge log file containing billions of words. Storing and processing this file on a single machine would be impossible due to hardware limitations. However, with Hadoop and MapReduce:
+- The log file is split across many machines (HDFS).
+- The word count is distributed across nodes using the MapReduce framework, with each node working on a chunk of data.
+- The results are aggregated and provided as output, giving you the total count for each word in the dataset.
+
+---
+
+In summary:
+- **Hadoop** is a framework that allows distributed storage and processing of large datasets.
+- **MapReduce** is the core algorithm used to process this data by dividing tasks into **map**, **shuffle**, and **reduce** phases, which are parallelized and distributed across a cluster of machines.
+- The **word count** example demonstrates how MapReduce works: by counting the occurrences of words in large datasets efficiently in a distributed manner.
+
+*/
